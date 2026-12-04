@@ -1,336 +1,242 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#101b2b">
-<title>OFFROAD LEGENDS: SKY ISLANDS</title>
+<meta name="theme-color" content="#101923">
+<title>OFFROAD LEGENDS — Version 2.0</title>
 <style>
-:root{--gold:#ffbf4b;--blue:#53c9ff;--glass:rgba(9,20,36,.82);--line:rgba(255,255,255,.2)}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#91c9ed;color:#fff;font-family:Arial,Helvetica,sans-serif;touch-action:none}
-#game{position:fixed;inset:0}canvas{display:block}
-#rotate{display:none;position:fixed;inset:0;z-index:50;background:#101b2b;align-items:center;justify-content:center;text-align:center;padding:25px;font-weight:900}
-.glass{background:linear-gradient(145deg,rgba(15,31,51,.92),rgba(5,13,26,.78));border:1px solid var(--line);box-shadow:0 8px 25px #06101d66;backdrop-filter:blur(8px);border-radius:15px}
-#hud{display:none;position:fixed;inset:0;pointer-events:none}
-#brand{position:absolute;top:12px;left:14px;padding:9px 13px;font-size:clamp(13px,2.2vw,22px);font-weight:1000;letter-spacing:2px}
-#brand span,.gold{color:var(--gold)}
-#topRight{position:absolute;right:14px;top:12px;padding:9px 13px;font-size:12px;line-height:1.55;text-align:right}
-#mission{position:absolute;left:14px;top:68px;padding:9px 12px;font-size:12px}
-#minimap{position:absolute;right:14px;top:85px;width:clamp(78px,13vw,115px);height:clamp(78px,13vw,115px);border-radius:50%;border:2px solid #fff;opacity:.92}
-#speed{position:absolute;right:16px;bottom:16px;width:clamp(76px,12vw,105px);height:clamp(76px,12vw,105px);border:3px solid var(--gold);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#101c2ddd;font-weight:1000}
-#speed b{font-size:clamp(24px,4vw,34px)}#speed small{font-size:9px;letter-spacing:1px;color:#d3e2f0}
-#controls{position:absolute;left:16px;bottom:16px;display:flex;gap:9px;pointer-events:auto}
-#pedals{position:absolute;right:130px;bottom:16px;display:flex;gap:9px;pointer-events:auto}
-.ctrl{width:clamp(53px,8vw,75px);height:clamp(53px,8vw,75px);border-radius:16px;border:1px solid #ffffff66;color:white;background:linear-gradient(#344d68,#14263c);font-size:22px;font-weight:900;box-shadow:0 5px 14px #0007;touch-action:none}
-.ctrl:active,.ctrl.down{background:linear-gradient(#ffcf66,#bd6c1b)}
-#pedals .ctrl{width:clamp(62px,10vw,82px);font-size:12px}
-#hudBtns{position:absolute;right:14px;top:210px;display:flex;flex-direction:column;gap:7px;pointer-events:auto}
-.hudbtn{padding:8px 10px;color:#fff;font-size:11px;font-weight:900}
-#overlay{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:14px;background:linear-gradient(100deg,rgba(4,14,29,.82),rgba(4,14,29,.34))}
-#panel{width:min(760px,97vw);max-height:95vh;overflow:auto;padding:clamp(14px,2.5vw,25px);text-align:center}
-.logo{font-size:clamp(27px,5vw,53px);font-weight:1000;letter-spacing:2px;text-shadow:0 3px 0 #754415,0 8px 20px #000}
-.logo span{color:var(--gold)}.subtitle{font-size:10px;letter-spacing:4px;color:#c6d9e8;margin:6px 0 14px}
-.intro{font-size:13px;color:#d4e0ea;max-width:550px;margin:0 auto 14px;line-height:1.5}
-.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
-.primary,.secondary,.tab,.option{border-radius:10px;padding:11px 16px;font-weight:900;cursor:pointer}
-.primary{background:linear-gradient(#ffd16b,#e58a22);color:#1d2530;border:0;box-shadow:0 4px 0 #96551a;min-width:190px}
-.secondary{background:#263d55;color:#fff;border:1px solid #728ba1}
-.sectionTitle{font-size:11px;letter-spacing:2px;color:#c7d7e5;margin:14px 0 7px}
-.rowChoices{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
-.option{background:#20364c;border:1px solid #637f98;color:#fff;min-width:92px;padding:8px 10px;font-size:11px}
-.option.selected,.tab.selected{border:2px solid var(--gold);background:#3d4a52}
-#garageInfo{font-size:11px;color:#d3e0e9;min-height:16px;margin-top:7px}
-#notice{font-size:11px;color:#aebfd0;line-height:1.5;margin-top:12px}
-#toast{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:30;padding:10px 16px;display:none;font-weight:900;pointer-events:none}
-@media(orientation:portrait){#rotate{display:flex}#overlay{padding:5px}#panel{max-height:95vh}}
-@media(orientation:landscape) and (max-height:440px){#panel{padding:10px}.logo{font-size:30px}.subtitle{margin:3px 0 7px}.intro{margin-bottom:7px}.sectionTitle{margin:7px 0 4px}.option{padding:6px}.primary,.secondary{padding:8px}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101923;font-family:Arial,Helvetica,sans-serif;color:#fff;touch-action:none}
+canvas{display:block}
+#game{position:fixed;inset:0}
+#hud{position:fixed;inset:0;pointer-events:none;display:none}
+.panel{background:linear-gradient(145deg,rgba(17,31,44,.91),rgba(5,12,20,.82));border:1px solid rgba(255,255,255,.2);box-shadow:0 8px 28px #0007;border-radius:14px}
+#brand{position:absolute;top:12px;left:14px;padding:9px 14px;font-weight:900;letter-spacing:2px;font-size:clamp(14px,2.5vw,23px);text-shadow:0 2px 5px #000}
+#stats{position:absolute;top:12px;right:14px;padding:9px 13px;text-align:right;font-size:12px;line-height:1.6}
+#mission{position:absolute;top:75px;left:14px;padding:8px 12px;font-size:12px}
+#speed{position:absolute;right:18px;bottom:18px;width:100px;height:100px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px solid #f6a623;background:#101923dd;font-weight:900}
+#speed strong{font-size:29px}.small{font-size:10px;color:#c8d4de;letter-spacing:1px}
+#controls{position:absolute;bottom:18px;left:18px;display:flex;gap:10px;pointer-events:auto}
+#pedals{position:absolute;bottom:18px;right:135px;display:flex;gap:10px;pointer-events:auto}
+.control{width:clamp(54px,9vw,76px);height:clamp(54px,9vw,76px);border-radius:17px;border:1px solid #ffffff66;background:linear-gradient(#35495b,#172838);color:white;font-size:24px;font-weight:bold;box-shadow:0 5px 12px #0008;touch-action:none}
+.control:active,.control.active{background:linear-gradient(#f3a72e,#c66b12);transform:scale(.96)}
+#pedals .control{font-size:13px;width:clamp(64px,11vw,86px)}
+#menuBtn{position:absolute;top:68px;right:14px;pointer-events:auto;padding:8px 12px;color:#fff}
+#overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(110deg,#07131de8,#0a1826a8);padding:18px}
+#card{width:min(620px,96vw);max-height:94vh;overflow:auto;padding:clamp(17px,3vw,28px);text-align:center}
+.logo{font-size:clamp(27px,6vw,54px);font-weight:1000;letter-spacing:2px;line-height:1;text-shadow:0 4px 0 #8b4611,0 7px 18px #000}
+.logo span{color:#ffb536}
+.tag{color:#b8c7d3;letter-spacing:3px;font-size:11px;margin:10px 0 20px}
+button{cursor:pointer}
+.mainbtn{border:0;border-radius:12px;padding:14px 24px;background:linear-gradient(#ffc64c,#e47a16);color:#1c2024;font-weight:1000;font-size:16px;box-shadow:0 5px 0 #93470e;width:min(300px,100%);margin:7px}
+.secondary{border:1px solid #8295a5;background:#243748;color:#fff;border-radius:10px;padding:11px 16px;font-weight:bold;margin:5px}
+#vehicleChoices{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.choice{background:#1c3040;border:1px solid #587083;color:#fff;padding:10px;border-radius:10px;min-width:105px;font-size:12px}
+.choice.selected{border:2px solid #ffb536;background:#354453}
+#worldChoices{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.world{background:#203647;color:#fff;border:1px solid #607587;border-radius:9px;padding:9px 12px;font-size:12px}
+.world.selected{border:2px solid #ffb536}
+#hint{font-size:11px;color:#aebdca;line-height:1.5;margin-top:12px}
+#rotate{display:none;position:fixed;inset:0;background:#101923;color:white;z-index:20;align-items:center;justify-content:center;text-align:center;padding:25px;font-weight:bold}
+@media(orientation:portrait){#rotate{display:flex}#overlay{display:flex}}
+@media(orientation:landscape) and (max-height:430px){#card{padding:12px}.tag{margin:5px 0 9px}.logo{font-size:30px}.mainbtn{padding:10px}.panel{border-radius:10px}#mission{top:62px}}
 </style>
 </head>
 <body>
 <div id="game"></div>
-<div id="rotate">📱<br><br>ROTATE YOUR PHONE TO LANDSCAPE<br><small style="font-weight:400;color:#b8cadb">Sky Islands is designed for horizontal gameplay</small></div>
-<div id="toast" class="glass"></div>
+<div id="rotate">↻<br><br>Rotate your phone to landscape<br><span style="font-size:12px;color:#aab8c5">OFFROAD LEGENDS is designed for horizontal play</span></div>
 <div id="hud">
- <div id="brand" class="glass">OFFROAD <span>LEGENDS</span></div>
- <div id="topRight" class="glass">SKY ISLANDS<br><b id="carHud">TRAIL SUV</b><br><span id="coinHud">🪙 0</span></div>
- <div id="mission" class="glass">EXPLORE THE SKY ISLANDS</div>
- <canvas id="minimap" width="160" height="160" class="glass"></canvas>
- <div id="hudBtns">
-  <button class="hudbtn glass" id="camBtn">CAMERA: CHASE</button>
-  <button class="hudbtn glass" id="mapBtn">MAP: ON</button>
-  <button class="hudbtn glass" id="pauseBtn">Ⅱ MENU</button>
- </div>
+ <div id="brand" class="panel">OFFROAD <span style="color:#ffb536">LEGENDS</span></div>
+ <div id="stats" class="panel">FREE DRIVE<br><b id="worldName">PINE FOREST</b><br>VEHICLE: <b id="vehicleName">TRAIL SUV</b></div>
+ <div id="mission" class="panel">TRAIL CHALLENGE · CHECKPOINT <b id="checkpointText">0 / 5</b></div>
+ <button id="menuBtn" class="panel">Ⅱ MENU</button>
  <div id="controls">
-  <button class="ctrl" data-control="left">◀</button><button class="ctrl" data-control="right">▶</button>
+  <button class="control" data-key="left">◀</button><button class="control" data-key="right">▶</button>
  </div>
  <div id="pedals">
-  <button class="ctrl" data-control="brake">BRAKE</button><button class="ctrl" data-control="nitro">NITRO</button><button class="ctrl" data-control="gas">GAS ▲</button>
+  <button class="control" data-key="brake">BRAKE</button><button class="control" data-key="nitro">NITRO</button><button class="control" data-key="gas">GAS ▲</button>
  </div>
- <div id="speed" class="glass"><b id="speedNum">0</b><small>KM/H</small></div>
+ <div id="speed" class="panel"><strong id="speedNum">0</strong><span class="small">KM/H</span></div>
 </div>
 <div id="overlay">
- <div id="panel" class="glass">
+ <div id="card" class="panel">
   <div class="logo">OFFROAD <span>LEGENDS</span></div>
-  <div class="subtitle">SKY ISLANDS · DRIVE BEYOND THE CLOUDS</div>
-  <div id="menuView">
-   <p class="intro">Explore floating worlds, cross sky bridges, discover hidden routes and build your dream off-road machine.</p>
-   <div class="actions">
-    <button class="primary" id="play">▶ ENTER THE ISLANDS</button>
-    <button class="secondary" id="garageOpen">🚙 GARAGE & CUSTOMIZE</button>
+  <div class="tag">CONQUER EVERY TERRAIN</div>
+  <div id="menuContent">
+   <p style="color:#d4e0e8;font-size:14px">Take the wheel. Explore wild landscapes. Find your own route.</p>
+   <button class="mainbtn" id="playBtn">▶  START DRIVING</button><br>
+   <button class="secondary" id="garageBtn">🚙 SELECT VEHICLE</button>
+   <div id="vehicleChoices">
+    <button class="choice selected" data-car="0">🚙<br>TRAIL SUV</button>
+    <button class="choice" data-car="1">🛻<br>RANGER PICKUP</button>
+    <button class="choice" data-car="2">🚐<br>DESERT 4X4</button>
+    <button class="choice" data-car="3">🚙<br>ROCK CRAWLER</button>
+    <button class="choice" data-car="4">🛻<br>RALLY TRUCK</button>
    </div>
-   <div class="sectionTitle">SELECT YOUR SKY WORLD</div>
-   <div class="rowChoices" id="worldChoices">
-    <button class="option selected" data-world="0">🌿 EMERALD</button>
-    <button class="option" data-world="1">🌅 SUNSET</button>
-    <button class="option" data-world="2">❄️ FROST</button>
+   <div style="font-size:11px;color:#b8c7d3;margin-top:8px">CHOOSE YOUR TERRAIN</div>
+   <div id="worldChoices">
+    <button class="world selected" data-world="0">🌲 FOREST</button>
+    <button class="world" data-world="1">🏜️ DESERT</button>
+    <button class="world" data-world="2">⛰️ HIGHLANDS</button>
+    <button class="world" data-world="3">❄️ SNOW PEAK</button>
    </div>
-   <div class="sectionTitle">QUICK VEHICLE SELECT</div>
-   <div class="rowChoices" id="carChoices">
-    <button class="option selected" data-car="0">🚙 TRAIL SUV</button>
-    <button class="option" data-car="1">🛻 PICKUP</button>
-    <button class="option" data-car="2">🏁 RALLY 4X4</button>
-    <button class="option" data-car="3">🛞 ROCK CRAWLER</button>
-    <button class="option" data-car="4">🚐 MONSTER 4X4</button>
-    <button class="option" data-car="5">🚘 SPORT SUV</button>
-   </div>
-   <div id="garageInfo">TRAIL SUV · balanced explorer · red</div>
-   <div id="notice">Mobile: touch controls · PC: WASD / arrow keys · Space: handbrake · Shift: nitro<br>Prototype build · internet connection required for the 3D engine</div>
-  </div>
-  <div id="garageView" style="display:none">
-   <div class="sectionTitle">VEHICLE GARAGE</div>
-   <div class="rowChoices" id="garageCars">
-    <button class="option selected" data-gcar="0">TRAIL SUV</button><button class="option" data-gcar="1">PICKUP</button><button class="option" data-gcar="2">RALLY 4X4</button><button class="option" data-gcar="3">CRAWLER</button><button class="option" data-gcar="4">MONSTER</button><button class="option" data-gcar="5">SPORT SUV</button>
-   </div>
-   <div class="sectionTitle">PAINT</div>
-   <div class="rowChoices" id="paintChoices">
-    <button class="option selected" data-paint="0">🔴 RED</button><button class="option" data-paint="1">🔵 BLUE</button><button class="option" data-paint="2">🟢 GREEN</button><button class="option" data-paint="3">🟡 GOLD</button><button class="option" data-paint="4">⚫ BLACK</button><button class="option" data-paint="5">⚪ WHITE</button>
-   </div>
-   <div class="sectionTitle">ACCESSORIES</div>
-   <div class="rowChoices" id="accessories">
-    <button class="option selected" data-accessory="roof">✓ ROOF RACK</button>
-    <button class="option selected" data-accessory="spare">✓ SPARE TYRE</button>
-    <button class="option" data-accessory="bar">+ BULL BAR</button>
-    <button class="option" data-accessory="lights">+ ROOF LIGHTS</button>
-    <button class="option" data-accessory="spoiler">+ SPOILER</button>
-    <button class="option" data-accessory="snorkel">+ SNORKEL</button>
-   </div>
-   <div class="sectionTitle">UPGRADES · DEMO SETTINGS</div>
-   <div class="rowChoices">
-    <button class="option" id="upgradeEngine">ENGINE +</button><button class="option" id="upgradeGrip">TYRE GRIP +</button><button class="option" id="upgradeSuspension">SUSPENSION +</button>
-   </div>
-   <div id="upgradeInfo" style="font-size:11px;color:#cbd8e3;margin:8px">Engine 1 · Grip 1 · Suspension 1</div>
-   <div class="actions"><button class="primary" id="backMenu">DONE</button></div>
+   <div id="hint">WASD / ARROW KEYS on PC · Touch controls on mobile<br>Version 2.0 · Trail challenge update</div>
   </div>
  </div>
 </div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
 <script type="module">
 import * as THREE from 'three';
 
 const mount=document.getElementById('game');
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x8cc9ed);
-scene.fog=new THREE.Fog(0x8cc9ed,100,360);
-const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,900);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.setSize(innerWidth,innerHeight);
+scene.background=new THREE.Color(0x9fc7dc);
+scene.fog=new THREE.Fog(0x9fc7dc,75,260);
+const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,500);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
 mount.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xe6f6ff,0x526a62,2.05));
-const sun=new THREE.DirectionalLight(0xffe7c1,2.8);sun.position.set(-65,100,55);sun.castShadow=true;
-sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-150;sun.shadow.camera.right=150;sun.shadow.camera.top=150;sun.shadow.camera.bottom=-150;scene.add(sun);
-const fill=new THREE.DirectionalLight(0x85caff,.7);fill.position.set(60,35,-70);scene.add(fill);
+scene.add(new THREE.HemisphereLight(0xe3f4ff,0x65734d,2.0));
+const sun=new THREE.DirectionalLight(0xffedcf,3.0);sun.position.set(-45,75,35);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=100;sun.shadow.camera.bottom=-100;scene.add(sun);
 
-const mat=(c,r=1,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const M={
- grass:mat(0x4d8a55),grass2:mat(0x70a85d),soil:mat(0x70523c),rock:mat(0x68747b),rockDark:mat(0x414e5b),
- bark:mat(0x60442f),leaf:mat(0x286344),leaf2:mat(0x4e914e),sand:mat(0xb78b5b),snow:mat(0xdbe8ef),
- water:new THREE.MeshStandardMaterial({color:0x4bbbd3,roughness:.2,metalness:.1,transparent:true,opacity:.72}),
- bridge:mat(0x6c5543),metal:mat(0x9baab4,.3,.8),dark:mat(0x111a23,.82),glass:mat(0x83c2d5,.18,.25)
+const mats={
+ grass:new THREE.MeshStandardMaterial({color:0x567d43,roughness:1}),
+ snow:new THREE.MeshStandardMaterial({color:0xdce7ed,roughness:1}),
+ dirt:new THREE.MeshStandardMaterial({color:0x806044,roughness:1}),
+ sand:new THREE.MeshStandardMaterial({color:0xb99a62,roughness:1}),
+ rock:new THREE.MeshStandardMaterial({color:0x777d7c,roughness:1}),
+ trunk:new THREE.MeshStandardMaterial({color:0x59412d,roughness:1}),
+ leaf:new THREE.MeshStandardMaterial({color:0x315d36,roughness:1}),
+ leaf2:new THREE.MeshStandardMaterial({color:0x557c3d,roughness:1}),
+ water:new THREE.MeshStandardMaterial({color:0x3b9eb3,roughness:.25,metalness:.1,transparent:true,opacity:.78}),
 };
-let worldId=0,carId=0,paintId=0,car=null,wheelMeshes=[],accessoryState={roof:true,spare:true,bar:false,lights:false,spoiler:false,snorkel:false};
-let speed=0,heading=0,steer=0,nitro=100,coins=0,cameraMode=0,mapVisible=true,playing=false;
-let engineLevel=1,gripLevel=1,suspensionLevel=1,checkpointNo=0;
-const keys={gas:false,brake:false,left:false,right:false,nitro:false};
-const carNames=['TRAIL SUV','RANGER PICKUP','RALLY 4X4','ROCK CRAWLER','MONSTER 4X4','SPORT SUV'];
-const carPaints=[0xc83b2b,0x2866a4,0x34834c,0xd3a12e,0x202a36,0xe5e9ed];
-const worldNames=['EMERALD SKY','GOLDEN SUNSET','FROST PEAK'];
-const worldColors=[
- {sky:0x8cc9ed,fog:0x9ccfe5,grass:0x4d8a55},
- {sky:0xf5b887,fog:0xe9b99a,grass:0xa77c4c},
- {sky:0xb9d5e8,fog:0xcbdce7,grass:0xdbe8ef}
-];
-const worldGroup=new THREE.Group();scene.add(worldGroup);
-const propGroup=new THREE.Group();scene.add(propGroup);
-const checkpointGroup=new THREE.Group();scene.add(checkpointGroup);
-const coinGroup=new THREE.Group();scene.add(coinGroup);
-function clearGroup(g){while(g.children.length){const o=g.children.pop();o.traverse?.(n=>{if(n.geometry)n.geometry.dispose()});g.remove(o)}}
-function addMesh(g,geo,material,x,y,z){const o=new THREE.Mesh(geo,material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o}
-function box(g,w,h,d,material,x,y,z){return addMesh(g,new THREE.BoxGeometry(w,h,d),material,x,y,z)}
-function tree(x,y,z,s=1){
- const g=new THREE.Group();g.position.set(x,y,z);propGroup.add(g);
- addMesh(g,new THREE.CylinderGeometry(.22*s,.32*s,2.2*s,8),M.bark,0,1.1*s,0);
- for(let j=0;j<3;j++)addMesh(g,new THREE.ConeGeometry((1.55-j*.27)*s,2.2*s,7),j===1?M.leaf2:M.leaf,0,(2.5+j*.68)*s,0);
+let worldType=0,carType=0,car, wheels=[],speed=0,steer=0,heading=0,started=false;
+const worldNames=['PINE FOREST','RED DESERT','HIGH COUNTRY','SNOW PEAK'];
+const carNames=['TRAIL SUV','RANGER PICKUP','DESERT 4X4','ROCK CRAWLER','RALLY TRUCK'];
+const carColors=[0xc83225,0x244f83,0xd4a52e,0x3b8b59,0xd7dce0];
+let checkpoints=[], checkpointIndex=0, nitroFuel=100, nitroActive=false;
+const keys={gas:false,brake:false,left:false,right:false};
+function box(parent,w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function cylinder(parent,r1,r2,h,mat,x,y,z,seg=12){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),mat);m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m}
+function clearWorld(){for(let i=scene.children.length-1;i>=0;i--){const o=scene.children[i];if(o.userData.world){scene.remove(o);dispose(o)}}}
+function dispose(o){if(o.geometry)o.geometry.dispose();if(o.material&&!Array.isArray(o.material))o.material.dispose()}
+function addWorld(obj){obj.userData.world=true;scene.add(obj);return obj}
+function tree(x,z,scale=1){const g=new THREE.Group();g.position.set(x,0,z);addWorld(g);cylinder(g,.28*scale,.38*scale,2.2*scale,mats.trunk,0,1.1*scale,0,8);for(let j=0;j<3;j++){const m=new THREE.Mesh(new THREE.ConeGeometry((2.0-j*.35)*scale,2.8*scale,7),j===1?mats.leaf2:mats.leaf);m.position.y=(2.5+j*.85)*scale;m.castShadow=true;g.add(m)}}
+function rock(x,z,s=1){const m=new THREE.Mesh(new THREE.DodecahedronGeometry(s,0),mats.rock);m.position.set(x,s*.55,z);m.scale.set(1.3,.8,1);m.rotation.set(.2,Math.random()*3,.1);m.castShadow=true;addWorld(m)}
+function buildWorld(type){
+ clearWorld();worldType=type;
+ const groundMat=type===1?mats.sand:(type===3?mats.snow:mats.grass);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(420,420,1,1),groundMat);ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;addWorld(ground);
+ // rolling terrain mounds and distant ridges
+ for(let i=0;i<34;i++){let x=(Math.random()-.5)*360,z=(Math.random()-.5)*360;if(Math.abs(x)<20&&Math.abs(z)<40)continue;
+  const geo=new THREE.ConeGeometry(8+Math.random()*13,12+Math.random()*24,7);
+  const m=new THREE.Mesh(geo,type===1?mats.sand:mats.grass);m.position.set(x,-1,z);m.scale.z=1.5;m.receiveShadow=true;addWorld(m)}
+ // dirt trail as connected broad segments
+ const pathMat=new THREE.MeshStandardMaterial({color:type===1?0x987044:(type===3?0xaebdc7:0x76563a),roughness:1});
+ for(let i=0;i<15;i++){const x=Math.sin(i*.48)*22,z=120-i*17;const seg=new THREE.Mesh(new THREE.BoxGeometry(13,.12,21),pathMat);seg.position.set(x,-.01,z);seg.rotation.y=Math.sin(i*.48)*-.15;addWorld(seg)}
+ if(type===0){for(let i=0;i<150;i++){let x=(Math.random()-.5)*330,z=(Math.random()-.5)*330;if(Math.abs(x)<24&&Math.abs(z)<45)continue;tree(x,z,.7+Math.random()*.8)}}
+ if(type===1){for(let i=0;i<75;i++){let x=(Math.random()-.5)*320,z=(Math.random()-.5)*320;rock(x,z,.8+Math.random()*2)}}
+ if(type===2){for(let i=0;i<110;i++){let x=(Math.random()-.5)*330,z=(Math.random()-.5)*330;if(Math.abs(x)<25&&Math.abs(z)<35)continue;if(Math.random()>.45)tree(x,z,.5+Math.random());else rock(x,z,.8+Math.random()*2)}}
+ if(type===3){for(let i=0;i<105;i++){let x=(Math.random()-.5)*330,z=(Math.random()-.5)*330;if(Math.abs(x)<25&&Math.abs(z)<35)continue;const peak=new THREE.Mesh(new THREE.ConeGeometry(7+Math.random()*9,15+Math.random()*22,7),mats.snow);peak.position.set(x,3,z);peak.castShadow=true;addWorld(peak);if(Math.random()>.6)rock(x+5,z+4,1.2+Math.random())}}
+ // water crossing at one side
+ const lake=new THREE.Mesh(new THREE.PlaneGeometry(38,24),mats.water);lake.rotation.x=-Math.PI/2;lake.position.set(48,-.02,-35);addWorld(lake);
+ // rock formations at edges
+ for(let i=0;i<35;i++){let x=(Math.random()-.5)*250,z=(Math.random()-.5)*250;if(Math.abs(x)<30&&Math.abs(z)<50)continue;rock(x,z,1+Math.random()*2)}
+ // start marker
+ const marker=new THREE.Mesh(new THREE.TorusGeometry(5,.22,8,36),new THREE.MeshStandardMaterial({color:0xffb52e,emissive:0x774000}));marker.rotation.x=Math.PI/2;marker.position.set(0,.2,95);addWorld(marker);
+ checkpoints=[];checkpointIndex=0;document.getElementById('checkpointText').textContent='0 / 5';
+ for(let i=0;i<5;i++){const x=Math.sin((i+1)*.48)*22,z=90-(i+1)*17;const ring=new THREE.Mesh(new THREE.TorusGeometry(3.1,.28,10,32),new THREE.MeshStandardMaterial({color:0x35e6ff,emissive:0x087c99}));ring.position.set(x,2.2,z);ring.userData.checkpoint=i;addWorld(ring);checkpoints.push({x,z,mesh:ring})}
+ document.getElementById('worldName').textContent=worldNames[type];
 }
-function rock(x,y,z,s=1){const o=addMesh(propGroup,new THREE.DodecahedronGeometry(s,0),Math.random()>.5?M.rock:M.rockDark,x,y+s*.5,z);o.scale.set(1.35,.8,1.05);o.rotation.y=Math.random()*3}
-function floatingIsland(x,z,size,top,kind=0){
- const g=new THREE.Group();g.position.set(x,top,z);worldGroup.add(g);
- const topMat=kind===1?M.sand:(kind===2?M.snow:M.grass);
- const cap=addMesh(g,new THREE.CylinderGeometry(size*.78,size*.63,2.5,9),M.soil,0,-1.1,0);cap.scale.z=.92;
- const surface=addMesh(g,new THREE.CylinderGeometry(size,size*.78,1.0,9),topMat,0,.15,0);surface.scale.z=.92;
- // jagged underside rock
- for(let i=0;i<6;i++){const a=i*Math.PI/3;const rr=size*.5;const chunk=addMesh(g,new THREE.ConeGeometry(size*.22,size*.9,6),M.rock,Math.cos(a)*rr,-2.3,Math.sin(a)*rr);chunk.rotation.z=(Math.random()-.5)*.5}
- return g;
-}
-function bridge(x1,z1,x2,z2,y,width=5){
- const dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz),angle=Math.atan2(dx,dz);
- const g=new THREE.Group();g.position.set((x1+x2)/2,y,(z1+z2)/2);g.rotation.y=angle;worldGroup.add(g);
- box(g,width,.45,len,M.bridge,0,0,0);
- for(let s of [-1,1]){box(g,.22,1.15,len,M.metal,s*(width/2-.25),.6,0);for(let z=-len/2+2;z<len/2;z+=4)box(g,.28,.7,.25,M.metal,s*(width/2-.25),.2,z)}
-}
-function buildWorld(id){
- worldId=id;clearGroup(worldGroup);clearGroup(propGroup);clearGroup(checkpointGroup);clearGroup(coinGroup);
- const wc=worldColors[id];scene.background.setHex(wc.sky);scene.fog.color.setHex(wc.fog);
- const islandDefs=[
-  [0,0,48,0],[0,-78,25,0],[-68,-42,24,0],[70,-55,26,0],[-75,48,28,0],[75,52,24,0],[0,90,29,0],[-130,-100,23,0],[125,-120,25,0]
- ];
- islandDefs.forEach((d,i)=>floatingIsland(d[0],d[1],d[2],d[3],id===1?1:id===2?2:0));
- // main island top surface and trail
- const mainTop=addMesh(worldGroup,new THREE.CylinderGeometry(48,48,1.2,12),id===1?M.sand:id===2?M.snow:M.grass,0,.8,0);mainTop.scale.z=.9;
- const trailMat=mat(id===1?0x96724e:id===2?0xaebfca:0x765a42);
- const trailPts=[[-3,0,35],[2,0,20],[8,0,5],[4,0,-12],[-7,0,-28],[-3,0,-43]];
- for(let i=0;i<trailPts.length-1;i++){
-  const a=trailPts[i],b=trailPts[i+1],dx=b[0]-a[0],dz=b[2]-a[2],len=Math.hypot(dx,dz);
-  const p=addMesh(worldGroup,new THREE.BoxGeometry(11,.12,len),trailMat,(a[0]+b[0])/2,1.48,(a[2]+b[2])/2);p.rotation.y=Math.atan2(dx,dz);
- }
- // secondary island bridges
- bridge(0,-43,0,-56,0,5);bridge(-25,-18,-50,-36,0,4.5);bridge(25,-18,52,-42,0,4.5);bridge(-20,22,-57,42,0,4.5);bridge(20,25,58,46,0,4.5);
- // forests, stones, crystal formations on floating land masses
- for(let i=0;i<85;i++){
-  let x=(Math.random()-.5)*80,z=(Math.random()-.5)*80;
-  if(Math.hypot(x,z)<14)continue;
-  const onMain=Math.hypot(x,z)<43;
-  if(onMain){if(id===0&&Math.random()>.35)tree(x,1.45,z,.65+Math.random()*.65);else if(Math.random()>.45)rock(x,1.5,z,.7+Math.random()*1.3)}
- }
- for(const [cx,cz,r] of [[0,-78,25],[-68,-42,24],[70,-55,26],[-75,48,28],[75,52,24],[0,90,29]]){
-  for(let i=0;i<13;i++){const a=Math.random()*Math.PI*2,rr=Math.random()*r*.7,x=cx+Math.cos(a)*rr,z=cz+Math.sin(a)*rr;if(id===0&&Math.random()>.35)tree(x,1.4,z,.55+Math.random()*.5);else rock(x,1.4,z,.6+Math.random())}
- }
- // waterfall ribbons dropping from island edges
- for(const [x,z,rot] of [[-25,-2,0],[27,12,.4],[-10,35,-.3]]){
-  const water=addMesh(worldGroup,new THREE.PlaneGeometry(4,35),M.water,x,-13,z);water.rotation.x=.08;water.rotation.y=rot;
- }
- // distant decorative floating islands
- for(let i=0;i<17;i++){const x=(Math.random()-.5)*300,z=(Math.random()-.5)*330;if(Math.abs(x)<45&&Math.abs(z)<55)continue;floatingIsland(x,z,7+Math.random()*10,-12-Math.random()*28,id===1?1:id===2?2:0)}
- // ramps on main island
- const rampMat=mat(0x99704a);
- for(const z of [-22,27]){const ramp=box(worldGroup,8,1.0,9,rampMat,18,2.2,z);ramp.rotation.x=-.24}
- // glowing checkpoints along central route
- const cps=[[-3,1.8,25],[7,1.8,5],[0,1.8,-17],[-4,1.8,-38],[0,1.8,-66],[0,1.8,-92]];
- cps.forEach((p,i)=>{const ring=addMesh(checkpointGroup,new THREE.TorusGeometry(3.4,.24,10,36),new THREE.MeshStandardMaterial({color:0x4de6ff,emissive:0x087fbd}),p[0],p[1],p[2]);ring.rotation.x=Math.PI/2;ring.userData.index=i});
- // coins on side trails
- for(let i=0;i<24;i++){const x=(Math.random()-.5)*55,z=(Math.random()-.5)*65;const c=addMesh(coinGroup,new THREE.TorusGeometry(.55,.18,8,18),new THREE.MeshStandardMaterial({color:0xffca3a,metalness:.7,emissive:0x765000}),x,2.8,z);c.rotation.x=Math.PI/2;c.userData.collected=false}
- checkpointNo=0;updateMission();
-}
-function createVehicle(){
+function makeCar(type){
  if(car){scene.remove(car);car.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
- car=new THREE.Group();scene.add(car);wheelMeshes=[];
- const paint=mat(carPaints[paintId],.36,.4),black=M.dark,chrome=M.metal,glass=M.glass;
- const long=(carId===1||carId===4)?5.0:4.25;
- box(car,2.25,.72,long,paint,0,1.05,0);
- box(car,1.9,.9,2.25,paint,0,1.78,-.25);
- box(car,1.72,.65,.07,glass,0,1.84,.9).rotation.x=-.22;
- for(const s of [-1,1]){box(car,.07,.72,.08,black,s*.94,1.8,-.25);box(car,.72,.12,.07,glass,s*.52,1.85,-.55)}
- box(car,1.85,.12,1.0,paint,0,1.42,1.45);
- box(car,1.12,.36,.08,black,0,1.14,2.12);
- for(let i=0;i<7;i++)box(car,.045,.27,.035,chrome,-.37+i*.123,1.14,2.17);
- for(const s of [-1,1])box(car,.36,.17,.08,mat(0xffe7a1,.3),s*.73,1.4,2.12);
- box(car,2.35,.18,.25,chrome,0,.73,2.15);
- if(carId===1||carId===4){box(car,1.8,.18,1.65,black,0,1.43,-1.7);for(const s of [-1,1])box(car,.12,.45,1.65,paint,s*.92,1.62,-1.7)}
- if(carId===2||carId===5){box(car,1.9,.12,.25,black,0,2.25,-1.2);for(const s of [-1,1])box(car,.12,.3,.14,chrome,s*.8,1.25,1.9)}
- if(carId===3||carId===4){box(car,2.5,.22,.25,chrome,0,.62,2.25);box(car,.16,.65,.16,chrome,-1.05,.95,1.95);box(car,.16,.65,.16,chrome,1.05,.95,1.95)}
- // wheel sets with tread ridges
- for(const x of [-1,1])for(const z of [-1.38,1.38]){
-  const tire=addMesh(car,new THREE.CylinderGeometry(carId===4?.68:.55,carId===4?.68:.55,.38,22),black,x*1.14,.63,z);tire.rotation.z=Math.PI/2;wheelMeshes.push(tire);
-  const rim=addMesh(car,new THREE.CylinderGeometry(.3,.3,.4,18),chrome,x*1.14,.63,z);rim.rotation.z=Math.PI/2;
-  for(let k=0;k<8;k++){const spoke=box(car,.05,.42,.04,chrome,x*1.14,.63,z);spoke.rotation.set(0,0,k*Math.PI/4)}
+ car=new THREE.Group();scene.add(car);wheels=[];
+ const color=new THREE.MeshStandardMaterial({color:carColors[type],metalness:.42,roughness:.4});
+ const dark=new THREE.MeshStandardMaterial({color:0x17202a,roughness:.8});
+ const glass=new THREE.MeshStandardMaterial({color:0x83b7c8,metalness:.25,roughness:.18});
+ const metal=new THREE.MeshStandardMaterial({color:0x9ca8ac,metalness:.8,roughness:.25});
+ const bodyLen=(type===1||type===4)?4.8:4.2;
+ box(car,2.15,.72,bodyLen,color,0,1.05,0);
+ box(car,1.85,.9,type===1?2.1:2.35,color,0,1.78,-.25);
+ // windshield and windows
+ const wind=box(car,1.72,.67,.07,glass,0,1.83,1.0);wind.rotation.x=-.22;
+ box(car,.06,.75,.08,dark,-.94,1.8,-.25);box(car,.06,.75,.08,dark,.94,1.8,-.25);
+ box(car,1.65,.08,.08,dark,0,2.2,-.25);
+ // hood, grille, bumpers and lights
+ box(car,1.8,.12,1.05,color,0,1.42,1.45);
+ box(car,1.1,.38,.08,dark,0,1.15,2.12);
+ for(let i=0;i<7;i++)box(car,.045,.28,.04,metal,-.38+i*.126,1.15,2.18);
+ for(let s of [-1,1]){box(car,.36,.18,.08,new THREE.MeshStandardMaterial({color:0xffedb0,emissive:0x554422}),s*.72,1.4,2.13);cylinder(car,.09,.09,.12,metal,s*1.08,.8,1.75,10)}
+ box(car,2.35,.16,.28,metal,0,.76,2.12);
+ // pickup bed or rear storage
+ if(type===1||type===4){box(car,1.8,.22,1.55,dark,0,1.45,-1.65);for(let s of [-1,1])box(car,.12,.48,1.6,color,s*.92,1.6,-1.65)}
+ if(type===3){box(car,2.3,.22,.22,metal,0,.62,2.3);box(car,.16,.5,.16,metal,-1.05,.85,1.85);box(car,.16,.5,.16,metal,1.05,.85,1.85)}
+ // spare tyre
+ const spare=cylinder(car,.48,.48,.25,dark,0,1.25,-2.18,18);spare.rotation.x=Math.PI/2;
+ const rimMat=new THREE.MeshStandardMaterial({color:0xb9c0c3,metalness:.8,roughness:.3});
+ for(let x of [-1,1])for(let z of [-1.35,1.35]){
+  const tire=cylinder(car,.55,.55,.34,dark,x*1.12,.63,z,20);tire.rotation.z=Math.PI/2;wheels.push(tire);
+  const rim=cylinder(car,.29,.29,.36,rimMat,x*1.12,.63,z,16);rim.rotation.z=Math.PI/2;
+  for(let k=0;k<8;k++){const spoke=box(car,.045,.42,.04,metal,x*1.12,.63,z);spoke.rotation.set(0,0,k*Math.PI/4)}
  }
- // accessory attachment group
- const acc=new THREE.Group();car.add(acc);
- if(accessoryState.roof){box(acc,1.7,.09,1.65,chrome,0,2.28,-.3);for(const x of [-.75,.75])for(const z of [-.95,.35])box(acc,.08,.22,.08,chrome,x,2.17,z)}
- if(accessoryState.spare){const spare=addMesh(acc,new THREE.CylinderGeometry(.42,.42,.25,18),black,0,1.25,-2.18);spare.rotation.x=Math.PI/2}
- if(accessoryState.bar){box(acc,2.5,.16,.22,chrome,0,.8,2.22)}
- if(accessoryState.lights){for(let i=0;i<4;i++){const lamp=addMesh(acc,new THREE.CylinderGeometry(.16,.16,.14,12),mat(0xffe8a2,.2),-.6+i*.4,2.48,-.3);lamp.rotation.x=Math.PI/2}}
- if(accessoryState.spoiler){box(acc,2.0,.12,.35,paint,0,2.12,-2.0);for(const x of [-.7,.7])box(acc,.1,.35,.1,chrome,x,1.92,-2)}
- if(accessoryState.snorkel){box(acc,.12,1.0,.12,black,1.0,1.95,.65);box(acc,.3,.12,.2,black,1.0,2.45,.65)}
- car.position.set(0,1.55,35);car.rotation.y=0;
- document.getElementById('carHud').textContent=carNames[carId];
+ car.position.set(0,0,95);heading=Math.PI;speed=0;document.getElementById('vehicleName').textContent=carNames[type];
 }
-function updateMission(){document.getElementById('mission').textContent=checkpointNo>=6?'🏆 SKY TRAIL COMPLETE!':'SKY TRAIL · CHECKPOINT '+checkpointNo+' / 6'}
-function selectCar(id){carId=id;document.querySelectorAll('[data-car],[data-gcar]').forEach(b=>b.classList.toggle('selected',Number(b.dataset.car??b.dataset.gcar)===id));createVehicle();document.getElementById('garageInfo').textContent=carNames[id]+' · '+['balanced explorer','utility pickup','fast trail vehicle','technical climber','heavy off-roader','sport handling'][id]}
-function selectWorld(id){buildWorld(id);document.querySelectorAll('[data-world]').forEach(b=>b.classList.toggle('selected',Number(b.dataset.world)===id))}
-function setPaint(id){paintId=id;document.querySelectorAll('[data-paint]').forEach(b=>b.classList.toggle('selected',Number(b.dataset.paint)===id));createVehicle()}
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',1600)}
-function showMenu(){playing=false;speed=0;Object.keys(keys).forEach(k=>keys[k]=false);document.getElementById('overlay').style.display='flex';document.getElementById('hud').style.display='none';document.getElementById('menuView').style.display='block';document.getElementById('garageView').style.display='none'}
-function enterGame(){playing=true;document.getElementById('overlay').style.display='none';document.getElementById('hud').style.display='block';toast('WELCOME TO THE SKY ISLANDS!')}
-document.getElementById('play').onclick=enterGame;
-document.getElementById('pauseBtn').onclick=showMenu;
-document.getElementById('garageOpen').onclick=()=>{document.getElementById('menuView').style.display='none';document.getElementById('garageView').style.display='block'};
-document.getElementById('backMenu').onclick=()=>{document.getElementById('garageView').style.display='none';document.getElementById('menuView').style.display='block'};
-document.querySelectorAll('[data-world]').forEach(b=>b.onclick=()=>selectWorld(Number(b.dataset.world)));
+function selectCar(t){carType=t;document.querySelectorAll('[data-car]').forEach(b=>b.classList.toggle('selected',Number(b.dataset.car)===t));makeCar(t)}
+function selectWorld(t){buildWorld(t);document.querySelectorAll('[data-world]').forEach(b=>b.classList.toggle('selected',Number(b.dataset.world)===t))}
+selectWorld(0);selectCar(0);
+
+function pressKey(k,on){keys[k]=on}
+document.querySelectorAll('[data-key]').forEach(b=>{
+ const k=b.dataset.key;
+ const down=e=>{e.preventDefault();pressKey(k,true);b.classList.add('active')};
+ const up=e=>{e.preventDefault();pressKey(k,false);b.classList.remove('active')};
+ b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up);
+});
+addEventListener('keydown',e=>{if(['ArrowUp','w','W'].includes(e.key))keys.gas=true;if(['ArrowDown','s','S'].includes(e.key))keys.brake=true;if(['ArrowLeft','a','A'].includes(e.key))keys.left=true;if(['ArrowRight','d','D'].includes(e.key))keys.right=true});
+addEventListener('keyup',e=>{if(['ArrowUp','w','W'].includes(e.key))keys.gas=false;if(['ArrowDown','s','S'].includes(e.key))keys.brake=false;if(['ArrowLeft','a','A'].includes(e.key))keys.left=false;if(['ArrowRight','d','D'].includes(e.key))keys.right=false});
+function start(){started=true;document.getElementById('overlay').style.display='none';document.getElementById('hud').style.display='block'}
+function pause(){started=false;document.getElementById('overlay').style.display='flex';document.getElementById('hud').style.display='none'}
+document.getElementById('playBtn').onclick=start;
+document.getElementById('menuBtn').onclick=pause;
+document.getElementById('garageBtn').onclick=()=>document.getElementById('vehicleChoices').scrollIntoView({block:'nearest',behavior:'smooth'});
 document.querySelectorAll('[data-car]').forEach(b=>b.onclick=()=>selectCar(Number(b.dataset.car)));
-document.querySelectorAll('[data-gcar]').forEach(b=>b.onclick=()=>selectCar(Number(b.dataset.gcar)));
-document.querySelectorAll('[data-paint]').forEach(b=>b.onclick=()=>setPaint(Number(b.dataset.paint)));
-document.querySelectorAll('[data-accessory]').forEach(b=>b.onclick=()=>{const k=b.dataset.accessory;accessoryState[k]=!accessoryState[k];b.classList.toggle('selected',accessoryState[k]);b.textContent=(accessoryState[k]?'✓ ':'+ ')+k.toUpperCase();createVehicle()});
-function upgrade(which){if(which==='engine')engineLevel=Math.min(5,engineLevel+1);if(which==='grip')gripLevel=Math.min(5,gripLevel+1);if(which==='suspension')suspensionLevel=Math.min(5,suspensionLevel+1);document.getElementById('upgradeInfo').textContent=`Engine ${engineLevel} · Grip ${gripLevel} · Suspension ${suspensionLevel}`;toast('UPGRADE APPLIED')}
-document.getElementById('upgradeEngine').onclick=()=>upgrade('engine');document.getElementById('upgradeGrip').onclick=()=>upgrade('grip');document.getElementById('upgradeSuspension').onclick=()=>upgrade('suspension');
-document.getElementById('camBtn').onclick=()=>{cameraMode=(cameraMode+1)%3;document.getElementById('camBtn').textContent=['CAMERA: CHASE','CAMERA: FAR','CAMERA: LOW'][cameraMode]};
-document.getElementById('mapBtn').onclick=()=>{mapVisible=!mapVisible;document.getElementById('minimap').style.display=mapVisible?'block':'none';document.getElementById('mapBtn').textContent='MAP: '+(mapVisible?'ON':'OFF')};
+document.querySelectorAll('[data-world]').forEach(b=>b.onclick=()=>selectWorld(Number(b.dataset.world)));
 
-function setKey(k,v,b){keys[k]=v;if(b)b.classList.toggle('down',v)}
-document.querySelectorAll('[data-control]').forEach(b=>{const k=b.dataset.control;const down=e=>{e.preventDefault();setKey(k,true,b)};const up=e=>{e.preventDefault();setKey(k,false,b)};b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up)});
-addEventListener('keydown',e=>{if(['ArrowUp','w','W'].includes(e.key))keys.gas=true;if(['ArrowDown','s','S',' '].includes(e.key))keys.brake=true;if(['ArrowLeft','a','A'].includes(e.key))keys.left=true;if(['ArrowRight','d','D'].includes(e.key))keys.right=true;if(e.key==='Shift')keys.nitro=true});
-addEventListener('keyup',e=>{if(['ArrowUp','w','W'].includes(e.key))keys.gas=false;if(['ArrowDown','s','S',' '].includes(e.key))keys.brake=false;if(['ArrowLeft','a','A'].includes(e.key))keys.left=false;if(['ArrowRight','d','D'].includes(e.key))keys.right=false;if(e.key==='Shift')keys.nitro=false});
-
-const map=document.getElementById('minimap'),ctx=map.getContext('2d');
-function drawMap(){
- ctx.clearRect(0,0,160,160);ctx.fillStyle=worldId===1?'#98744d':worldId===2?'#bdceda':'#477c55';ctx.fillRect(0,0,160,160);
- ctx.strokeStyle='#d6c5a0';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(80,150);ctx.bezierCurveTo(105,120,55,95,82,72);ctx.bezierCurveTo(105,50,75,28,80,10);ctx.stroke();
- ctx.fillStyle='#f9ca48';for(let i=0;i<6;i++){ctx.beginPath();ctx.arc(80+(i%2?8:-3),130-i*22,3,0,Math.PI*2);ctx.fill()}
- ctx.save();ctx.translate(80,80);ctx.rotate(-heading);ctx.fillStyle='white';ctx.beginPath();ctx.moveTo(0,-10);ctx.lineTo(-7,8);ctx.lineTo(0,4);ctx.lineTo(7,8);ctx.fill();ctx.restore();
-}
 const clock=new THREE.Clock();
 function animate(){
- requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.035);
- if(playing&&car){
-  const boost=keys.nitro&&keys.gas&&nitro>0;
-  const maxSpeed=(35+(engineLevel-1)*3+(boost?18:0));
-  if(keys.gas)speed=Math.min(maxSpeed,speed+(boost?36:20)*dt);else speed*=Math.pow(.988,dt*60);
-  if(keys.brake)speed=Math.max(-8,speed-34*dt);
-  if(boost)nitro=Math.max(0,nitro-27*dt);else nitro=Math.min(100,nitro+7*dt);
+ requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);
+ if(started&&car){
+  if(keys.gas)speed=Math.min(speed+(keys.nitro&&nitroFuel>0?34:22)*dt,keys.nitro&&nitroFuel>0?52:38);else speed*=Math.pow(.985,dt*60);
+  nitroActive=!!(keys.nitro&&keys.gas&&nitroFuel>0);
+  if(nitroActive)nitroFuel=Math.max(0,nitroFuel-28*dt);else nitroFuel=Math.min(100,nitroFuel+8*dt);
+  if(keys.brake)speed=Math.max(speed-42*dt,-10);
   const turn=(keys.left?1:0)-(keys.right?1:0);
-  steer=THREE.MathUtils.damp(steer,turn,5.5,dt);
-  heading+=steer*dt*(.65+Math.abs(speed)*.033)*(speed<0?-1:1);
-  car.rotation.y=heading;car.position.x+=Math.sin(heading)*speed*dt;car.position.z+=Math.cos(heading)*speed*dt;
-  // Keep driving within the connected sky-island adventure area
-  car.position.x=THREE.MathUtils.clamp(car.position.x,-95,95);car.position.z=THREE.MathUtils.clamp(car.position.z,-112,112);
-  car.position.y=1.55+Math.sin(car.position.z*.12)*.09+(Math.abs(speed)>.5?Math.sin(clock.elapsedTime*12)*.025:0);
-  wheelMeshes.forEach(w=>w.rotation.x+=speed*dt*1.6);
-  // Checkpoint collection
-  if(checkpointNo<checkpointGroup.children.length){const cp=checkpointGroup.children[checkpointNo];if(cp&&Math.hypot(car.position.x-cp.position.x,car.position.z-cp.position.z)<5.5){cp.visible=false;checkpointNo++;updateMission();toast(checkpointNo===6?'SKY TRAIL COMPLETED!':'CHECKPOINT '+checkpointNo+' CLEARED')}}
-  // Coin pickups
-  coinGroup.children.forEach(c=>{if(!c.userData.collected&&car.position.distanceTo(c.position)<3){c.userData.collected=true;c.visible=false;coins+=10;document.getElementById('coinHud').textContent='🪙 '+coins;toast('+10 SKY COINS')}});
-  document.getElementById('speedNum').textContent=Math.round(Math.abs(speed)*2.1);
-  const chase=cameraMode===0?10:cameraMode===1?16:6.5,high=cameraMode===0?5.3:cameraMode===1?9:3.0;
-  const desired=car.position.clone().add(new THREE.Vector3(-Math.sin(heading)*chase,high,-Math.cos(heading)*chase));
-  camera.position.lerp(desired,.085);camera.lookAt(car.position.x,car.position.y+1,car.position.z+1);
-  drawMap();
- }else if(car){const desired=car.position.clone().add(new THREE.Vector3(-8,5,-9));camera.position.lerp(desired,.025);camera.lookAt(car.position)}
+  steer=THREE.MathUtils.damp(steer,turn,5,dt);
+  heading+=steer*dt*(.65+Math.abs(speed)*.035)*(speed<0?-1:1);
+  car.rotation.y=heading;
+  car.position.x+=Math.sin(heading)*speed*dt;
+  car.position.z+=Math.cos(heading)*speed*dt;
+  car.position.x=THREE.MathUtils.clamp(car.position.x,-190,190);car.position.z=THREE.MathUtils.clamp(car.position.z,-190,190);
+  if(checkpointIndex<checkpoints.length){const cp=checkpoints[checkpointIndex];if(Math.hypot(car.position.x-cp.x,car.position.z-cp.z)<5.5){cp.mesh.visible=false;checkpointIndex++;document.getElementById('checkpointText').textContent=checkpointIndex+' / 5';document.getElementById('mission').innerHTML=checkpointIndex===5?'TRAIL COMPLETE! GREAT DRIVING':'TRAIL CHALLENGE · CHECKPOINT <b id="checkpointText">'+checkpointIndex+' / 5</b>';}}
+  wheels.forEach(w=>w.rotation.x+=speed*dt*1.7);
+  document.getElementById('speedNum').textContent=Math.round(Math.abs(speed)*2.3);
+  const nitroButton=document.querySelector('[data-key="nitro"]');if(nitroButton){nitroButton.style.opacity=nitroFuel>0?'1':'.45';nitroButton.textContent='NITRO '+Math.round(nitroFuel)+'%';}
+ }
+ if(car){
+  const behind=new THREE.Vector3(Math.sin(heading)*-9,5.1,Math.cos(heading)*-9);
+  const target=car.position.clone().add(behind);
+  camera.position.lerp(target,.09);camera.lookAt(car.position.x,car.position.y+1.1,car.position.z+1);
+ }
  renderer.render(scene,camera);
 }
-buildWorld(0);createVehicle();camera.position.set(-8,7,25);camera.lookAt(0,1,35);animate();
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.65))});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){Object.keys(keys).forEach(k=>keys[k]=false)}});
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){keys.gas=keys.brake=keys.left=keys.right=keys.nitro=false}});
 </script>
 </body>
 </html>
